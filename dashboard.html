@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worker Dashboard - AI Processing Platform</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link href="styles.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-dark">
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-darker border-bottom border-secondary">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-cpu-fill me-2 text-primary"></i>
+                AI Worker Platform
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#dashboard">
+                            <i class="bi bi-speedometer2 me-1"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#generate-video">
+                            <i class="bi bi-camera-video me-1"></i>
+                            Generate Video
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-muted" href="#generate-image">
+                            <i class="bi bi-image me-1"></i>
+                            Generate Image
+                            <span class="badge bg-secondary ms-1">Coming Soon</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-muted" href="#upscale">
+                            <i class="bi bi-arrows-fullscreen me-1"></i>
+                            Upscale Video/Image
+                            <span class="badge bg-secondary ms-1">Coming Soon</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle me-1"></i>
+                            User Account
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end bg-darker">
+                            <li><a class="dropdown-item" href="#profile"><i class="bi bi-person me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#settings"><i class="bi bi-gear me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#logout"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid py-4">
+        <!-- Dashboard Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="h3 text-white mb-1">Worker Status Panel</h1>
+                        <p class="text-muted mb-0">Monitor and manage your AI processing workers</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-outline-primary">
+                            <i class="bi bi-arrow-clockwise me-1"></i>
+                            Refresh
+                        </button>
+                        <button class="btn btn-primary">
+                            <i class="bi bi-plus-lg me-1"></i>
+                            Add Worker
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-xl-3 col-md-6 mb-3">
+                <div class="card bg-darker border-secondary h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0">
+                                <div class="bg-success bg-opacity-20 rounded-3 p-3">
+                                    <i class="bi bi-play-circle-fill text-success fs-4"></i>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <div class="text-muted small">Active Workers</div>
+                                <div class="fs-4 fw-bold text-success">12</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-3">
+                <div class="card bg-darker border-secondary h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0">
+                                <div class="bg-warning bg-opacity-20 rounded-3 p-3">
+                                    <i class="bi bi-pause-circle-fill text-warning fs-4"></i>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <div class="text-muted small">Idle Workers</div>
+                                <div class="fs-4 fw-bold text-warning">8</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-3">
+                <div class="card bg-darker border-secondary h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0">
+                                <div class="bg-danger bg-opacity-20 rounded-3 p-3">
+                                    <i class="bi bi-stop-circle-fill text-danger fs-4"></i>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <div class="text-muted small">Suspended</div>
+                                <div class="fs-4 fw-bold text-danger">3</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-3">
+                <div class="card bg-darker border-secondary h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0">
+                                <div class="bg-primary bg-opacity-20 rounded-3 p-3">
+                                    <i class="bi bi-cpu-fill text-primary fs-4"></i>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <div class="text-muted small">Total Workers</div>
+                                <div class="fs-4 fw-bold text-primary">23</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Worker Status Table -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card bg-darker border-secondary">
+                    <div class="card-header bg-darker border-secondary">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="card-title mb-0 text-white">
+                                <i class="bi bi-list-ul me-2"></i>
+                                Worker Status Overview
+                            </h5>
+                            <div class="d-flex gap-2">
+                                <select class="form-select form-select-sm bg-dark border-secondary text-white" style="width: auto;">
+                                    <option>All Status</option>
+                                    <option>Active</option>
+                                    <option>Idle</option>
+                                    <option>Suspended</option>
+                                </select>
+                                <button class="btn btn-sm btn-outline-secondary">
+                                    <i class="bi bi-funnel"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-dark table-hover mb-0">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th class="border-secondary">
+                                            <div class="d-flex align-items-center">
+                                                Username
+                                                <i class="bi bi-chevron-expand ms-1 text-muted small"></i>
+                                            </div>
+                                        </th>
+                                        <th class="border-secondary">Server</th>
+                                        <th class="border-secondary">
+                                            <div class="d-flex align-items-center">
+                                                Status
+                                                <i class="bi bi-chevron-expand ms-1 text-muted small"></i>
+                                            </div>
+                                        </th>
+                                        <th class="border-secondary">
+                                            <div class="d-flex align-items-center">
+                                                Level
+                                                <i class="bi bi-chevron-down ms-1 text-muted small"></i>
+                                            </div>
+                                        </th>
+                                        <th class="border-secondary">Age</th>
+                                        <th class="border-secondary">Farming State</th>
+                                        <th class="border-secondary">
+                                            <div class="d-flex align-items-center">
+                                                Gems Earned
+                                                <i class="bi bi-chevron-expand ms-1 text-muted small"></i>
+                                            </div>
+                                        </th>
+                                        <th class="border-secondary">
+                                            <div class="d-flex align-items-center">
+                                                Ping
+                                                <i class="bi bi-chevron-expand ms-1 text-muted small"></i>
+                                            </div>
+                                        </th>
+                                        <th class="border-secondary">Gems</th>
+                                        <th class="border-secondary">Malady</th>
+                                        <th class="border-secondary">Inventory</th>
+                                        <th class="border-secondary">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Active Workers -->
+                                    <tr>
+                                        <td class="border-secondary">
+                                            <div class="d-flex align-items-center">
+                                                <div class="bg-success rounded-circle me-2" style="width: 8px; height: 8px;"></div>
+                                                <span class="fw-medium">qsjukampe</span>
+                                            </div>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="badge bg-primary">dalya2582</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="badge bg-success">ACTIVE</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-warning fw-medium">Lv. 24</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-muted">1 days</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-success small">PROCESSING_VIDEO</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-success fw-medium">+647 💎</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="badge bg-success">18ms</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-primary fw-medium">18.1k</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="badge bg-info">Malady: GrumbleteethRed...</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-muted">24/56</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <div class="dropdown">
+                                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                                    <i class="bi bi-three-dots"></i>
+                                                </button>
+                                                <ul class="dropdown-menu dropdown-menu-end bg-darker">
+                                                    <li><a class="dropdown-item" href="#"><i class="bi bi-eye me-2"></i>View Details</a></li>
+                                                    <li><a class="dropdown-item" href="#"><i class="bi bi-pause me-2"></i>Pause Worker</a></li>
+                                                    <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-stop me-2"></i>Stop Worker</a></li>
+                                                </ul>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    
+                                    <!-- Idle Workers -->
+                                    <tr>
+                                        <td class="border-secondary">
+                                            <div class="d-flex align-items-center">
+                                                <div class="bg-warning rounded-circle me-2" style="width: 8px; height: 8px;"></div>
+                                                <span class="fw-medium">pepeoqg</span>
+                                            </div>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="badge bg-primary">dalya2582</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="badge bg-warning">IDLE</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-warning fw-medium">Lv. 24</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-muted">1 days</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-muted small">WAITING_FOR_TASK</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-success fw-medium">+683 💎</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="badge bg-success">24ms</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-primary fw-medium">2.496k</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="badge bg-info">Malady: GrumbleteethRed...</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-muted">26/56</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <div class="dropdown">
+                                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                                    <i class="bi bi-three-dots"></i>
+                                                </button>
+                                                <ul class="dropdown-menu dropdown-menu-end bg-darker">
+                                                    <li><a class="dropdown-item" href="#"><i class="bi bi-eye me-2"></i>View Details</a></li>
+                                                    <li><a class="dropdown-item" href="#"><i class="bi bi-play me-2"></i>Start Worker</a></li>
+                                                    <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-stop me-2"></i>Stop Worker</a></li>
+                                                </ul>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    
+                                    <!-- Suspended Workers -->
+                                    <tr>
+                                        <td class="border-secondary">
+                                            <div class="d-flex align-items-center">
+                                                <div class="bg-danger rounded-circle me-2" style="width: 8px; height: 8px;"></div>
+                                                <span class="fw-medium">jolmevizup</span>
+                                            </div>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="badge bg-primary">dalya2582</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="badge bg-danger">SUSPENDED</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-warning fw-medium">Lv. 24</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-muted">1 days</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-danger small">ERROR_PROCESSING</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-success fw-medium">+591 💎</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="badge bg-danger">--</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-primary fw-medium">19.0k</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="badge bg-info">Malady: GrumbleteethRed...</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-muted">24/56</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <div class="dropdown">
+                                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                                    <i class="bi bi-three-dots"></i>
+                                                </button>
+                                                <ul class="dropdown-menu dropdown-menu-end bg-darker">
+                                                    <li><a class="dropdown-item" href="#"><i class="bi bi-eye me-2"></i>View Details</a></li>
+                                                    <li><a class="dropdown-item" href="#"><i class="bi bi-arrow-clockwise me-2"></i>Restart Worker</a></li>
+                                                    <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash me-2"></i>Remove Worker</a></li>
+                                                </ul>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    
+                                    <!-- More workers... -->
+                                    <tr>
+                                        <td class="border-secondary">
+                                            <div class="d-flex align-items-center">
+                                                <div class="bg-success rounded-circle me-2" style="width: 8px; height: 8px;"></div>
+                                                <span class="fw-medium">sironsireg</span>
+                                            </div>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="badge bg-primary">dalya2582</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="badge bg-success">ACTIVE</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-warning fw-medium">Lv. 24</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-muted">1 days</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-success small">PROCESSING_IMAGE</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-success fw-medium">+471 💎</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="badge bg-success">15ms</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-primary fw-medium">15.6k</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="badge bg-info">Malady: GrumbleteethRed...</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <span class="text-muted">22/56</span>
+                                        </td>
+                                        <td class="border-secondary">
+                                            <div class="dropdown">
+                                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                                    <i class="bi bi-three-dots"></i>
+                                                </button>
+                                                <ul class="dropdown-menu dropdown-menu-end bg-darker">
+                                                    <li><a class="dropdown-item" href="#"><i class="bi bi-eye me-2"></i>View Details</a></li>
+                                                    <li><a class="dropdown-item" href="#"><i class="bi bi-pause me-2"></i>Pause Worker</a></li>
+                                                    <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-stop me-2"></i>Stop Worker</a></li>
+                                                </ul>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-darker border-secondary">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="text-muted small">
+                                Showing 4 of 23 workers
+                            </div>
+                            <nav>
+                                <ul class="pagination pagination-sm mb-0">
+                                    <li class="page-item disabled">
+                                        <a class="page-link bg-dark border-secondary" href="#">Previous</a>
+                                    </li>
+                                    <li class="page-item active">
+                                        <a class="page-link bg-primary border-primary" href="#">1</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link bg-dark border-secondary text-white" href="#">2</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link bg-dark border-secondary text-white" href="#">3</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link bg-dark border-secondary text-white" href="#">Next</a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Auto-refresh functionality
+        setInterval(() => {
+            // Update worker status indicators
+            const statusIndicators = document.querySelectorAll('.bg-success, .bg-warning, .bg-danger');
+            // Add subtle animation or update logic here
+        }, 5000);
+        
+        // Real-time updates simulation
+        function updateWorkerStats() {
+            // This would connect to your Django/Celery backend via WebSocket or polling
+            console.log('Updating worker statistics...');
+        }
+        
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    </script>
+</body>
+</html>

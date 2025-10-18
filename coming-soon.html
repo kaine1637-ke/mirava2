@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon - AI Processing Platform</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link href="styles.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-dark">
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-darker border-bottom border-secondary">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="dashboard.html">
+                <i class="bi bi-cpu-fill me-2 text-primary"></i>
+                AI Worker Platform
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="bi bi-speedometer2 me-1"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="generate-video.html">
+                            <i class="bi bi-camera-video me-1"></i>
+                            Generate Video
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active text-muted" href="coming-soon.html">
+                            <i class="bi bi-image me-1"></i>
+                            Generate Image
+                            <span class="badge bg-secondary ms-1">Coming Soon</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-muted" href="coming-soon.html">
+                            <i class="bi bi-arrows-fullscreen me-1"></i>
+                            Upscale Video/Image
+                            <span class="badge bg-secondary ms-1">Coming Soon</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle me-1"></i>
+                            User Account
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end bg-darker">
+                            <li><a class="dropdown-item" href="#profile"><i class="bi bi-person me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#settings"><i class="bi bi-gear me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#logout"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-6">
+                <div class="text-center">
+                    <!-- Coming Soon Icon -->
+                    <div class="mb-4">
+                        <div class="bg-primary bg-opacity-20 rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 120px; height: 120px;">
+                            <i class="bi bi-tools text-primary" style="font-size: 3rem;"></i>
+                        </div>
+                    </div>
+
+                    <!-- Coming Soon Title -->
+                    <h1 class="display-4 fw-bold text-white mb-3">Coming Soon</h1>
+                    <p class="lead text-muted mb-5">
+                        We're working hard to bring you amazing new features. 
+                        Stay tuned for updates on our latest AI processing capabilities.
+                    </p>
+
+                    <!-- Feature Cards -->
+                    <div class="row mb-5">
+                        <div class="col-md-6 mb-4">
+                            <div class="card bg-darker border-secondary h-100">
+                                <div class="card-body text-center">
+                                    <div class="bg-info bg-opacity-20 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                        <i class="bi bi-image text-info fs-4"></i>
+                                    </div>
+                                    <h5 class="card-title text-white">Generate Image</h5>
+                                    <p class="card-text text-muted">
+                                        Create stunning AI-generated images with advanced diffusion models and custom styling options.
+                                    </p>
+                                    <div class="d-flex justify-content-center gap-2 mb-3">
+                                        <span class="badge bg-info">Stable Diffusion</span>
+                                        <span class="badge bg-info">DALL-E</span>
+                                        <span class="badge bg-info">Midjourney</span>
+                                    </div>
+                                    <div class="progress mb-2" style="height: 6px;">
+                                        <div class="progress-bar bg-info" role="progressbar" style="width: 75%"></div>
+                                    </div>
+                                    <small class="text-muted">75% Complete</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card bg-darker border-secondary h-100">
+                                <div class="card-body text-center">
+                                    <div class="bg-warning bg-opacity-20 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                        <i class="bi bi-arrows-fullscreen text-warning fs-4"></i>
+                                    </div>
+                                    <h5 class="card-title text-white">Upscale Video/Image</h5>
+                                    <p class="card-text text-muted">
+                                        Enhance resolution and quality of your videos and images using cutting-edge AI upscaling technology.
+                                    </p>
+                                    <div class="d-flex justify-content-center gap-2 mb-3">
+                                        <span class="badge bg-warning">Real-ESRGAN</span>
+                                        <span class="badge bg-warning">EDSR</span>
+                                        <span class="badge bg-warning">SRCNN</span>
+                                    </div>
+                                    <div class="progress mb-2" style="height: 6px;">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 45%"></div>
+                                    </div>
+                                    <small class="text-muted">45% Complete</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Roadmap Timeline -->
+                    <div class="card bg-darker border-secondary mb-5">
+                        <div class="card-header bg-darker border-secondary">
+                            <h5 class="card-title mb-0 text-white">
+                                <i class="bi bi-map me-2"></i>
+                                Development Roadmap
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="timeline">
+                                <div class="timeline-item completed">
+                                    <div class="timeline-marker bg-success"></div>
+                                    <div class="timeline-content">
+                                        <h6 class="text-success mb-1">Q4 2024 - Video Generation</h6>
+                                        <p class="text-muted small mb-0">AI-powered video generation with multiple model support</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="timeline-item current">
+                                    <div class="timeline-marker bg-info"></div>
+                                    <div class="timeline-content">
+                                        <h6 class="text-info mb-1">Q1 2025 - Image Generation</h6>
+                                        <p class="text-muted small mb-0">Advanced image synthesis with style controls and batch processing</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <div class="timeline-marker bg-warning"></div>
+                                    <div class="timeline-content">
+                                        <h6 class="text-warning mb-1">Q2 2025 - Upscaling Services</h6>
+                                        <p class="text-muted small mb-0">High-quality upscaling for videos and images up to 8K resolution</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <div class="timeline-marker bg-secondary"></div>
+                                    <div class="timeline-content">
+                                        <h6 class="text-secondary mb-1">Q3 2025 - Audio Processing</h6>
+                                        <p class="text-muted small mb-0">Voice synthesis, music generation, and audio enhancement</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Newsletter Signup -->
+                    <div class="card bg-darker border-secondary">
+                        <div class="card-body">
+                            <h5 class="text-white mb-3">
+                                <i class="bi bi-bell me-2"></i>
+                                Get Notified
+                            </h5>
+                            <p class="text-muted mb-4">
+                                Be the first to know when new features are released. 
+                                We'll send you updates on our progress and early access opportunities.
+                            </p>
+                            <form class="row g-3 justify-content-center">
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control bg-dark border-secondary text-white" placeholder="Enter your email address" required>
+                                </div>
+                                <div class="col-auto">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-envelope me-1"></i>
+                                        Notify Me
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Back to Dashboard -->
+                    <div class="mt-5">
+                        <a href="dashboard.html" class="btn btn-outline-primary btn-lg">
+                            <i class="bi bi-arrow-left me-2"></i>
+                            Back to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom Timeline CSS -->
+    <style>
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.75rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--bs-border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: -2.25rem;
+            top: 0.25rem;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            border: 2px solid var(--bs-darker);
+        }
+
+        .timeline-item.completed .timeline-marker {
+            background-color: var(--bs-success);
+        }
+
+        .timeline-item.current .timeline-marker {
+            background-color: var(--bs-info);
+            animation: pulse 2s infinite;
+        }
+
+        .timeline-content {
+            text-align: left;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.7;
+                transform: scale(1.1);
+            }
+        }
+    </style>
+
+    <!-- Custom JS -->
+    <script>
+        // Newsletter signup form
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            
+            // Show success message
+            const button = this.querySelector('button');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="bi bi-check-circle me-1"></i>Subscribed!';
+            button.classList.remove('btn-primary');
+            button.classList.add('btn-success');
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.classList.remove('btn-success');
+                button.classList.add('btn-primary');
+                button.disabled = false;
+                this.reset();
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

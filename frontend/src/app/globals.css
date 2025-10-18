@@ -1,0 +1,60 @@
+:root{--font-sans: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50.woff2') format('woff2');
+}
+
+html, body { height: 100%; }
+body { 
+  font-family: var(--font-sans);
+  background-color: #0b0f14; /* ultra dark */
+  color: #d7dee9;
+}
+
+/* Bootstrappy dark tuning */
+:root, [data-bs-theme="dark"] {
+  --bs-body-bg: #0b0f14;
+  --bs-body-color: #d7dee9;
+  --bs-border-color: #243140;
+  --bs-card-bg: #0f141b;
+  --bs-card-border-color: #1e2936;
+  --bs-table-bg: #0f141b;
+  --bs-table-color: #cbd5e1;
+  --bs-table-striped-bg: #121923;
+  --bs-table-hover-bg: #17202b;
+  --bs-primary: #4f8cff;
+  --bs-primary-rgb: 79, 140, 255;
+  --bs-success: #2ecc71;
+  --bs-danger: #ff5d5d;
+  --bs-warning: #f6c56b;
+  --bs-info: #6cc3ff;
+}
+
+.navbar-brand { letter-spacing: 0.4px; font-weight: 700; }
+.nav-link { font-weight: 600; }
+.nav-link.active { color: var(--bs-primary) !important; }
+
+.table thead th { font-size: 0.82rem; letter-spacing: .02em; text-transform: uppercase; color: #8aa2c0; }
+.table tbody td { vertical-align: middle; }
+.table .status-pill { padding: .2rem .5rem; border-radius: .5rem; font-weight: 700; font-size: .75rem; }
+
+.badge-coming { background: transparent; color: #8aa2c0; border: 1px dashed #32445a; }
+
+.page-title { font-size: 1.35rem; font-weight: 800; letter-spacing: .4px; }
+.page-subtitle { color: #8aa2c0; }
+
+/* Filters row */
+.table .filters-row input, .table .filters-row select {
+  background: #0b1118; border: 1px solid #1f2a36; color: #b2c1d6; height: 34px; font-size: .85rem;
+}
+
+/* Utilities */
+.text-faint { color: #8aa2c0; }
+.text-bright { color: #e6f0ff; }
+
+/* Scroll */
+.table-responsive { scrollbar-color: #32445a #0f141b; scrollbar-width: thin; }
